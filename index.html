@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Titre machine </title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Afficheur de Titres - Silencieux</title>
+
+    <style>
+
+        /* --- DESIGN SOMBRE --- */
+
+        body {
+
+            background-color: #121212;
+
+            color: #e0e0e0;
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            min-height: 100vh;
+
+            margin: 0;
+
+        }
+
+        .container {
+
+            background-color: #1e1e1e;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+            width: 90%;
+
+            max-width: 600px;
+
+            text-align: center;
+
+        }
+
+        h1 {
+
+            margin-top: 0;
+
+            font-size: 1.5rem;
+
+            color: #ffffff;
+
+            margin-bottom: 20px;
+
+        }
+
+        /* --- ZONE DE SAISIE --- */
+
+        textarea {
+
+            width: 100%;
+
+            height: 150px;
+
+            background-color: #2c2c2c;
+
+            color: #ffffff;
+
+            border: 1px solid #444;
+
+            border-radius: 8px;
+
+            padding: 12px;
+
+            font-size: 1rem;
+
+            font-family: inherit;
+
+            resize: vertical;
+
+            box-sizing: border-box;
+
+            margin-bottom: 20px;
+
+        }
+
+        textarea:focus {
+
+            outline: none;
+
+            border-color: #3b82f6;
+
+        }
+
+        /* --- BOUTONS --- */
+
+        button {
+
+            background-color: #3b82f6;
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 24px;
+
+            font-size: 1rem;
+
+            font-weight: 600;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            transition: background-color 0.3s ease, transform 0.1s ease;
+
+        }
+
+        button:hover { background-color: #2563eb; }
+
+        button:active { transform: scale(0.97); }
+
+        #startBtn { width: 100%; font-size: 1.1rem; }
+
+        /* --- AFFICHAGE --- */
+
+        #displaySection {
+
+            margin-top: 30px;
+
+            padding: 30px 20px;
+
+            background-color: #252525;
+
+            border-radius: 8px;
+
+            border: 1px solid #333;
+
+            display: none;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            gap: 25px;
+
+        }
+
+        #currentTitle {
+
+            font-size: 1.8rem;
+
+            font-weight: bold;
+
+            color: #ffffff;
+
+            word-break: break-word;
+
+            line-height: 1.3;
+
+        }
+
+        #copyBtn { background-color: #10b981; }
+
+        #copyBtn:hover { background-color: #059669; }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Lecteur de Titres</h1>
+
+        <textarea id="titlesInput" placeholder="Entrez vos titres ici..."></textarea>
+
+        <button id="startBtn">Start</button>
+
+        <div id="displaySection">
+
+            <span id="currentTitle"></span>
+
+            <button id="copyBtn">Copier</button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const inputArea = document.getElementById('titlesInput');
+
+        const startBtn = document.getElementById('startBtn');
+
+        const displaySection = document.getElementById('displaySection');
+
+        const currentTitle = document.getElementById('currentTitle');
+
+        const copyBtn = document.getElementById('copyBtn');
+
+        let titlesArray = [];
+
+        let currentIndex = 0;
+
+        startBtn.addEventListener('click', () => {
+
+            if (currentIndex === 0 || titlesArray.length === 0) {
+
+                // Nettoyage des numéros au début de chaque ligne
+
+                titlesArray = inputArea.value.split('\n')
+
+                    .map(line => line.replace(/^\d+[\.\-\)]*\s*/, '').trim())
+
+                    .filter(line => line.length > 0);
+
+                
+
+                if (titlesArray.length === 0) return;
+
+                
+
+                inputArea.disabled = true;
+
+                inputArea.style.opacity = "0.5";
+
+            }
+
+            if (currentIndex < titlesArray.length) {
+
+                currentTitle.textContent = titlesArray[currentIndex];
+
+                displaySection.style.display = 'flex';
+
+                startBtn.textContent = "Titre Suivant"; 
+
+                currentIndex++;
+
+            } else {
+
+                // Reset à la fin
+
+                currentIndex = 0;
+
+                titlesArray = [];
+
+                inputArea.disabled = false;
+
+                inputArea.style.opacity = "1";
+
+                startBtn.textContent = "Start";
+
+                displaySection.style.display = 'none';
+
+            }
+
+        });
+
+        // Fonction de copie sans aucun message ni alerte
+
+        copyBtn.addEventListener('click', () => {
+
+            navigator.clipboard.writeText(currentTitle.textContent).catch(err => {
+
+                console.error("Erreur de copie :", err);
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
